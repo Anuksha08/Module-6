@@ -23,7 +23,40 @@ To implement **Encapsulation** in Python by defining a class `Rectangle` with **
 ---
 
 ## 💻 Program
+```
+from abc import ABC, abstractmethod
+import math
 
+
+class Shape(ABC):
+    @abstractmethod
+    def calculate_area(self):
+        pass
+
+
+class Rectangle(Shape):
+    length = 10
+    breadth = 5
+
+    def calculate_area(self):
+        return self.length * self.breadth
+
+
+class Circle(Shape):
+    radius = 7
+
+    def calculate_area(self):
+        return math.pi * self.radius ** 2
+
+
+r = Rectangle()
+c = Circle()
+
+print("Area of Rectangle:", r.calculate_area())
+print("Area of Circle:", round(c.calculate_area(), 2))
+```
 ## Output
+<img width="1341" height="778" alt="image" src="https://github.com/user-attachments/assets/3baf8ce3-ae04-45cf-973a-9661d3f6530e" />
 
 ## Result
+The code is executed Successfully!!
